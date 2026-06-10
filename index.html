@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放射性衰变可视化模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>放射性衰变可视化模拟</h1>
+            <p class="subtitle">观察原子随机衰变，理解指数衰减规律与半衰期</p>
+        </header>
+
+        <div class="main">
+            <aside class="control-panel">
+                <h2>控制面板</h2>
+
+                <div class="control-section">
+                    <h3>全局设置</h3>
+                    <div class="control-item">
+                        <label for="timeScale">时间缩放: <span id="timeScaleValue">1.0x</span></label>
+                        <input type="range" id="timeScale" min="0.1" max="5" step="0.1" value="1">
+                    </div>
+                    <div class="control-item">
+                        <label for="particleSpeed">粒子速度: <span id="particleSpeedValue">1.0</span></label>
+                        <input type="range" id="particleSpeed" min="0" max="5" step="0.1" value="1">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>同位素管理</h3>
+                    <div id="isotopeList"></div>
+
+                    <div class="add-isotope">
+                        <div class="control-item">
+                            <label for="newIsotopeName">名称</label>
+                            <input type="text" id="newIsotopeName" placeholder="如: Carbon-14">
+                        </div>
+                        <div class="control-item">
+                            <label for="newIsotopeColor">颜色</label>
+                            <input type="color" id="newIsotopeColor" value="#e74c3c">
+                        </div>
+                        <div class="control-item">
+                            <label for="newIsotopeCount">初始原子数</label>
+                            <input type="number" id="newIsotopeCount" value="200" min="1" max="2000">
+                        </div>
+                        <div class="control-item">
+                            <label for="newIsotopeDecay">衰变概率/秒 <span id="newIsotopeDecayValue">0.050</span></label>
+                            <input type="range" id="newIsotopeDecay" min="0.001" max="0.5" step="0.001" value="0.05">
+                        </div>
+                        <button id="addIsotopeBtn" class="btn btn-primary">添加同位素</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>模拟控制</h3>
+                    <div class="btn-group">
+                        <button id="startBtn" class="btn btn-success">开始</button>
+                        <button id="pauseBtn" class="btn btn-warning">暂停</button>
+                        <button id="resetBtn" class="btn btn-danger">重置</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>统计信息</h3>
+                    <div id="statsPanel"></div>
+                </div>
+            </aside>
+
+            <section class="content">
+                <div class="canvas-container">
+                    <h3>原子运动可视化</h3>
+                    <canvas id="particleCanvas"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>衰变曲线 & 半衰期拟合</h3>
+                    <canvas id="chartCanvas"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
